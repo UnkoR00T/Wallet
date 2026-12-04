@@ -3,6 +3,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        DATABASE_URL: ${DATABASE_URL}
+        JWT_SECRET: ${JWT_SECRET}
+        FINNHUB_API_KEY: ${FINNHUB_API_KEY}
+        ORIGIN: ${ORIGIN}
     restart: unless-stopped
     ports:
       - "3001:3001"
