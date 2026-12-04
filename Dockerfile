@@ -14,4 +14,4 @@ ENV DATABASE_URL=$DATABASE_URL \
 COPY package.json bun.lock* ./
 RUN bun install --frozen-lockfile
 COPY . .
-RUN bun run --bun build
+CMD ["sh", "-c", "bun scripts/migrate.mjs && bun ./build/index.js"]
