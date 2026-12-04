@@ -3,17 +3,18 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: build
     restart: unless-stopped
     ports:
       - "3001:3001"
+    env_file:
+      - .env
     environment:
       NODE_ENV: production
       PORT: "3001"
-      DATABASE_URL: /data/local.db
-      JWT_SECRET: ${JWT_SECRET:-5736532587287532587328752}
-      FINNHUB_API_KEY: ${FINNHUB_API_KEY:-dc96id9r01qvnvjklodgdc96id9r01qvnvjkloe0}
-      ORIGIN: ${ORIGIN:-https://xtb.rraix.com}
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      FINNHUB_API_KEY: ${FINNHUB_API_KEY}
+      ORIGIN: ${ORIGIN}
     volumes:
       - wallet_data:/data
 
