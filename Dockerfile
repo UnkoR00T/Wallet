@@ -1,9 +1,10 @@
 FROM node:24-slim AS build
+RUN npm install -g bun
 WORKDIR /app
-COPY package*.json ./
-RUN npm ci
+COPY package.json bun.lock* ./
+RUN bun install --frozen-lockfile
 COPY . .
-RUN npm run build && npm prune --omit=dev
+RUN bun run build
 
 FROM node:24-slim
 WORKDIR /app
