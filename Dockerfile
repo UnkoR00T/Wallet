@@ -1,11 +1,6 @@
 FROM oven/bun:latest AS build
 WORKDIR /app
 
-ENV DATABASE_URL=local.db \
-    JWT_SECRET=build-placeholder-secret-min-16-chars \
-    FINNHUB_API_KEY=build-placeholder-key \
-    ORIGIN=https://xtb.rraix.com
-
 COPY package.json bun.lock* ./
 RUN bun install --frozen-lockfile
 COPY . .
